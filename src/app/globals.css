@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand colors from DESIGN.md */
+  --color-morning-moss: oklch(0.600 0.158 150);
+  --color-morning-moss-light: oklch(0.850 0.040 150);
+  --color-morning-moss-dark: oklch(0.400 0.158 150);
+  --color-warm-amber: oklch(0.720 0.140 75);
+  --color-warm-amber-light: oklch(0.900 0.040 75);
+  --color-warm-amber-dark: oklch(0.450 0.140 75);
+  --color-soft-surface: oklch(0.960 0.008 150);
+  --color-deep-ink: oklch(0.200 0.020 150);
+  --color-quiet-muted: oklch(0.550 0.015 150);
+
+  /* Typography */
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* Elderly-specific spacing scale */
+  --spacing-elderly-touch: 48px;
+  --spacing-elderly-button: 64px;
+
+  /* Elderly-specific font sizes */
+  --font-size-elderly-body: 1.125rem;
+  --font-size-elderly-title: 1.5rem;
+  --font-size-elderly-display: 2rem;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-ambient: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* Easing */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --background: oklch(1.000 0.000 0);
+  --foreground: oklch(0.200 0.020 150);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes checkmarkPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
